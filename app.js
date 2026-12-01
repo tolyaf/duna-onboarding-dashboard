@@ -51,13 +51,13 @@ function getCohort(){return cohort.filter(a=>a.week>=4-state.date&&matches(a));}
 function median(arr){if(!arr.length)return 0;const sorted=[...arr].sort((a,b)=>a-b);return sorted[Math.floor(sorted.length/2)];}
 const weeks=['6 Oct','13 Oct','20 Oct','27 Oct','3 Nov','10 Nov','17 Nov','24 Nov'];
 function sparkline(kind){
- const values=kind==='completion'?[72,72,69,68,66,64.5,61,null]:kind==='time'?[4.4,4.6,4.7,4.6,5.1,5.6,5.9,6.1]:[4.3,4.4,4.4,4.5,4.4,4.5,4.6,4.5];
+ const values=kind==='completion'?[72,72,69,68,66,64.5,61,null]:kind==='time'?[4.4,4.6,4.7,4.6,5.1,5.6,5.9,null]:[4.3,4.4,4.4,4.5,4.4,4.5,4.6,4.5];
  const heights=kind==='completion'?[55,55,50,49,45,41,36,60]:kind==='time'?[32,35,37,35,43,49,52,55]:[31,38,38,45,38,45,53,45];
  const bars=values.map((v,i)=>{
- let desc=kind==='completion'?(v===null?'Pending — final on 8 Dec · 310 started':`${v.toFixed(1)}% submitted within 7 days${i===6?' · 194 of 318 started':''}`):kind==='time'?`${v.toFixed(1)} days · p90 ${i===6?'11.8':(v*1.98).toFixed(1)} days`:`${v.toFixed(1)} / 5 · ${[72,81,88,93,91,96,102,97][i]} responses`;
+ let desc=v===null?(kind==='completion'?'Pending — final on 8 Dec · 310 started':'Pending — cohort still being observed. Time-to-completion percentiles are not final.'):kind==='completion'?`${v.toFixed(1)}% submitted within 7 days${i===6?' · 194 of 318 started':''}`:kind==='time'?`${v.toFixed(1)} days · p90 ${i===6?'11.8':(v*1.98).toFixed(1)} days`:`${v.toFixed(1)} / 5 · ${[72,81,88,93,91,96,102,97][i]} responses`;
  return `<button class="sparkbar ${v===null?'pending':''}" style="--height:${heights[i]}px" data-chart-title="Week of ${weeks[i]}" data-chart-copy="${desc}" aria-label="Week of ${weeks[i]}: ${desc}"></button>`;
  }).join('');
- return `<div class="sparkline-wrap"><div class="sparkline" aria-label="Last eight weeks">${bars}</div><div class="sparkline-labels"><span>6 Oct</span><span>24 Nov</span></div><div class="sparkline-caption">${kind==='completion'?'Dashed = still within 7 days':kind==='time'?'Weekly, by start week':'Weekly, by response week'}</div></div>`;
+ return `<div class="sparkline-wrap"><div class="sparkline" aria-label="Last eight weeks">${bars}</div><div class="sparkline-labels"><span>6 Oct</span><span>24 Nov</span></div><div class="sparkline-caption">${kind==='completion'?'Dashed = still within 7 days':kind==='time'?'Dashed = pending cohort':'Weekly, by response week'}</div></div>`;
 }
 function renderKpis(apps){
  const base=isDefault(),submitted=apps.filter(a=>a.submitted),eligible=apps.filter(a=>a.week<3),onTime=eligible.filter(a=>a.within7),rate=eligible.length?(100*onTime.length/eligible.length).toFixed(1):null;
@@ -112,7 +112,7 @@ function renderList(){
  const title=state.selection?`${taskTypes[state.selection.type]} · ${buckets[state.selection.bucket].toLowerCase()}`:'All outstanding tasks';
  $('#application-list').innerHTML=`<div class="list-heading"><div><strong>${title}</strong><small>${selected.length} tasks across ${entries.length} applications · oldest first</small></div>${state.selection?`<button class="clear-button" id="clear-selection">${icon('close')}Clear</button>`:''}</div>${entries.length?entries.slice(0,4).map(applicationItem).join(''):'<div class="empty-state">No outstanding tasks match these filters.</div>'}<div class="list-footer"><span>Click an application to see every remaining requirement</span>${entries.length?`<button class="view-all" id="view-all">View all ${entries.length} →</button>`:''}</div>`;
 }
-function render(){const apps=getCohort();renderKpis(apps);renderPerformance(apps);renderHeatmap();$('#scope-copy').textContent=`Sections 1–3 cover applications started in the ${state.date===1?'last week':`last ${state.date} weeks`} (${dateRange()} 2026). Seven-day completion only includes applications observed for a full seven days. Section 4 shows all open applications.`;$('#reset-filters').hidden=isDefault();}
+function render(){const apps=getCohort();renderKpis(apps);renderPerformance(apps);renderHeatmap();$('#reset-filters').hidden=isDefault();}
 function openDialog(html){hideTooltip();$('#dialog-content').innerHTML=html;const dialog=$('#detail-dialog');if(!dialog.open)dialog.showModal();}
 function dialogHeader(title,subtitle=''){return `<div class="dialog-header"><div><h2>${escapeHtml(title)}</h2>${subtitle?`<p>${escapeHtml(subtitle)}</p>`:''}</div><button class="dialog-close" aria-label="Close dialog">×</button></div>`;}
 function showApplication(id){
