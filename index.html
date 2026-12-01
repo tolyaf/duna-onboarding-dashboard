@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Duna onboarding analytics — completion, bottlenecks and outstanding work for business onboarding.">
+  <meta name="theme-color" content="#23221f"><title>Onboarding analytics · Duna</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2323221f'/%3E%3Ctext x='32' y='49' fill='white' font-family='Arial' font-size='54' text-anchor='middle'%3E*%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;550;600;650;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css"><script src="app.js" defer></script>
+</head>
+<body>
+<div class="dark-region">
+  <header class="topbar"><a class="brand" href="./" aria-label="Duna home"><span class="brand-star">*</span>DUNA</a><nav aria-label="Main navigation"><button data-nav="Applications">Applications</button><button class="active" data-nav="Onboarding analytics" aria-current="page">Onboarding analytics</button><button data-nav="Cases">Cases</button><button data-nav="Customers">Customers</button><button data-nav="Settings">Settings</button></nav><button class="avatar" id="profile" aria-label="Open workspace information">OM</button></header>
+  <section class="hero"><h1>Onboarding performance</h1><p class="subtitle">Completion, bottlenecks and outstanding work for business onboarding in the Netherlands</p>
+  <div class="filters" aria-label="Dashboard filters">
+    <label class="filter"><span data-icon="calendar"></span><span class="filter-label">Started</span><select id="date-filter" aria-label="Application start date"><option value="4">Last 4 weeks</option><option value="2">Last 2 weeks</option><option value="1">Last week</option><option value="8">Last 8 weeks</option></select><span data-icon="chevron"></span></label>
+    <label class="filter"><span data-icon="flow"></span><span class="filter-label">Onboarding flow</span><select id="flow-filter" aria-label="Onboarding flow"><option value="all">Business account · NL</option><option value="standard">Standard business · NL</option><option value="enhanced">Enhanced due diligence · NL</option></select><span data-icon="chevron"></span></label>
+    <label class="filter"><span data-icon="shield"></span><span class="filter-label">Risk</span><select id="risk-filter" aria-label="Risk level"><option value="all">All risk levels</option><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option></select><span data-icon="chevron"></span></label>
+    <label class="filter"><span data-icon="business"></span><span class="filter-label">Business type</span><select id="business-filter" aria-label="Business type"><option value="all">All</option><option value="services">Services</option><option value="commerce">Commerce</option><option value="technology">Technology</option></select><span data-icon="chevron"></span></label>
+    <label class="filter"><span data-icon="building"></span><span class="filter-label">Legal form</span><select id="legal-filter" aria-label="Legal form"><option value="all">All</option><option value="bv">B.V.</option><option value="nv">N.V.</option><option value="sole">Sole trader</option></select><span data-icon="chevron"></span></label>
+    <button class="reset-filters" id="reset-filters" hidden>Reset filters</button>
+  </div>
+  <p class="scope-note"><span data-icon="info"></span><span id="scope-copy">Sections 1–3 cover applications started in the last 4 weeks (3–30 Nov 2026). Seven-day completion only includes applications observed for a full seven days. Section 4 shows all open applications.</span></p>
+  <h2 class="section-title"><span class="section-number">1</span>Overall performance</h2>
+  <div class="kpi-grid" id="kpis" aria-live="polite"></div>
+  </section>
+</div>
+<main>
+  <div class="analysis-grid">
+    <section class="panel applicant-panel"><h2 class="section-title"><span class="section-number">2</span>Applicant steps</h2><p class="insight" id="applicant-insight">Lowest completion and longest elapsed time: UBOs and legal representatives (92.8%, median 1.6 h). All applicant steps together: median 3.1 h elapsed.</p>
+      <div class="performance-table"><div class="table-heading"><span>Step</span><span>Completion rate</span><span>Median elapsed time <button class="info-button" data-tooltip="elapsed" aria-label="About median elapsed time">ⓘ</button></span></div><div id="applicant-rows"></div></div>
+      <p class="footnote">Rate = applications that completed the step out of those that reached it, as of 1 Dec. Unfinished applications may still continue. Submission happens only after all participant tasks are complete.</p>
+    </section>
+    <section class="panel participant-panel"><h2 class="section-title"><span class="section-number">3</span>Participant tasks</h2><p class="insight" id="participant-insight">Potential bottleneck: LR identity verification has the lowest completion rate (88.3%) and the longest wait (median 4.9 days from request).</p>
+      <div class="performance-table"><div class="table-heading"><span>Task</span><span>Completion rate</span><span>Request → done</span></div><div id="participant-rows"></div></div>
+      <div class="waiting-summary" id="waiting-summary"></div>
+    </section>
+  </div>
+  <section class="panel outstanding-panel"><div class="outstanding-heading"><h2 class="section-title"><span class="section-number">4</span>Outstanding tasks</h2><span class="snapshot"><span class="status-dot"></span>All open applications · ignores application start date filter · snapshot 1 Dec 2026, 09:00</span></div><p class="insight" id="outstanding-insight">152 tasks are over 7 days old; 78 of them are LR identity verifications.</p>
+    <div class="outstanding-grid"><div class="heatmap-wrap"><div id="heatmap" aria-label="Outstanding tasks by type and age"></div><p class="footnote">Age = time since the step started or the participant was asked. Click any cell to list the affected applications.</p></div><section class="application-list" id="application-list" aria-label="Applications matching selected task" aria-live="polite"></section></div>
+  </section>
+  <footer class="page-footer"><span>DUNA <span class="footer-dot">·</span> Onboarding analytics</span><span>Interactive prototype · Illustrative data · 1 Dec 2026</span></footer>
+</main>
+<div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+<dialog id="detail-dialog"><div id="dialog-content"></div></dialog>
+<div id="toast" role="status" class="toast" hidden></div>
+</body></html>
